@@ -23,11 +23,33 @@ public class StockRecord {
         get => prices.Min();
     }
 
-    // TODO: implement Length property 
+    // TODO: implement Length property
+    public int Length => prices.Length;
 
 
     // TODO: implement this[] to enable indexing
+    public decimal this[int index]
+    {
+        get => prices[index];
+    }
 
     // TODO: You can overload the indexer to provide another way to access
+    public decimal this[string day]
+    {
+        get
+        {
+            if (day == "mon")
+            {
+                return prices[0];
+            }
+
+            if (day == "tus")
+            {
+                return prices[1];
+            }
+            throw new IndexOutOfRangeException($"{day} is not valid");
+            // return 0m;
+        }
+    }
 
 }

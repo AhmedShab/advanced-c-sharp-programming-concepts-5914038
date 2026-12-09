@@ -19,11 +19,16 @@
 // Working directly with a tuple can be somewhat tedious, having
 // to access each value individually using the ItemN syntax:
 var result = GetStockValues("ABCD");
-Console.WriteLine($"{result.Item1}, {result.Item2}, {result.Item3}");
+// Console.WriteLine($"{result.Item1}, {result.Item2}, {result.Item3}");
 
 // An easier way can be accomplished using named values and 
 // deconstructing the tuple into variables
-
+var (high, low, close) = GetStockValues("WXYZ");
+Console.WriteLine($"{high}, {low}, {close}");
 
 // You can also use explicit variable types, and the _ character can be
 // used to ignore any values that you don't plan to use
+
+decimal cl;
+(_, _, cl) = GetStockValues("ABCD");
+Console.WriteLine($"{cl}");

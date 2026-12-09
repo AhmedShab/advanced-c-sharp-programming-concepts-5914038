@@ -11,14 +11,30 @@ void OldSchoolLogString(string? theString) {
     }
 }
 
-OldSchoolLogString("Test String");
-OldSchoolLogString(null);
+// OldSchoolLogString("Test String");
+// OldSchoolLogString(null);
 
 // the ?? operator returns the left-hand value if not null, or the right one if it is null
+// void LongString(string? TheString)
+// {
+//     Console.WriteLine(TheString ?? "No string given");
+// }
 
-
+// LongString("Test String");
+// LongString(null);
 
 // It's also allowable to throw an exception as part of the right-hand expression
+// void ThrowableLongString(string? TheString)
+// {
+//     Console.WriteLine(TheString ?? throw new ArgumentException("TheString", "Cannot be null"));
+// }
+
+// ThrowableLongString("Test String");
+// ThrowableLongString(null);
 
 
 // The ??= assigns a value if the left-hand value is null
+string? Str = "Some text";
+
+Str ??= "Default Value";
+Console.WriteLine(Str);

@@ -16,9 +16,19 @@ public class Planet
     }
 
     // Define a Deconstruct method to return the name and moon count
-
+    public void Deconstruct(out string Name, out int Moons)
+    {
+        Name = this.Name;
+        Moons = this.MoonCount;
+    }
 
     // Define a Deconstruct method to return the name, moon count, and radius
+    public void Deconstruct(out string Name, out int Moons, out int Radius)
+    {
+        Name = this.Name;
+        Moons = this.MoonCount;
+        Radius = this.Radius;
+    }
 
 
     // Defining a Deconstruct with the name number of parameters will cause an error
