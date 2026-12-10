@@ -8,6 +8,10 @@
 string GetQuarterFromDate(DateTime date) => date.Month switch
 {
     // TODO: Categorize the date into a quarter
+    >= 1 and <= 3 => "Q1",
+    >= 4 and <= 6 => "Q2",
+    >= 7 and <= 9 => "Q3",
+    >= 10 and <= 12 => "Q4",
 
     _ => throw new ArgumentOutOfRangeException(nameof(date), $"Unexpected month given: {date.Month}."),
 };
@@ -18,9 +22,18 @@ string GetQuarterFromDate(DateTime date) => date.Month switch
 // Console.WriteLine(GetQuarterFromDate(new DateTime(2028, 4, 1)));
 
 // This also works with the regular "is" statement
-void FirstOrSecondHalf(object dt) {
+void FirstOrSecondHalf(object dt)
+{
     // TODO: Categorize the date into a half
+    if (dt is DateTime { Month: > 6 })
+    {
+        Console.WriteLine("Date is in the second half");
+    }
+    else if (dt is DateTime { Month: <= 6 })
+    {
+        Console.WriteLine("Date is in the first half");
+    }
 
 }
-// FirstOrSecondHalf(new DateTime(2028, 7, 28));
-// FirstOrSecondHalf(new DateTime(2028, 4, 1));
+FirstOrSecondHalf(new DateTime(2028, 7, 28));
+FirstOrSecondHalf(new DateTime(2028, 4, 1));
